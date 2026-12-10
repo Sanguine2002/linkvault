@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="token" content="__TOKEN__">
+<title>linkvault</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1><span class="mark" aria-hidden="true">✦</span> linkvault</h1>
+    <div class="actions">
+      <button id="addBtn" class="primary">Add link</button>
+      <button id="nightBtn" title="Show your links as a night sky (i)">Night sky</button>
+    </div>
+  </header>
+  <div class="tabs"><button id="tabLinks" class="tab on">Links</button><button id="tabShop" class="tab">Shop</button></div>
+
+  <div id="linksView">
+    <div class="searchrow">
+      <input id="q" type="search" placeholder="Search links (press /)" aria-label="Search links" autocomplete="off">
+      <select id="sort" aria-label="Sort order">
+        <option value="new">Newest first</option>
+        <option value="old">Oldest first</option>
+        <option value="az">A to Z</option>
+      </select>
+    </div>
+
+
+  <div id="readonly" class="note" hidden>The linkvault program was not found, so this page can only show links. Run <code>cargo install --path .</code>, then restart.</div>
+  <nav id="tags" aria-label="Filter by tag"></nav>
+  <p id="count" aria-live="polite"></p>
+  <ol id="list"></ol>
+  </div>
+
+  <section id="shopView" hidden>
+    <p class="lede">Type what you are looking for and pick from the results. Bookmark the ones you want: each is saved with the date and time, its kind and the search it came from. Prices are read from what each page publishes about itself, and sites that say no to robots are left alone. You can also paste a page address to watch it directly.</p>
+    <form id="searchForm" class="shopform">
+      <input id="sq" type="search" placeholder="What are you looking for? Running shoes, pilau, Maasai Mara tour" required autocomplete="off" aria-label="Search the web">
+      <select id="sk" aria-label="Kind"><option value="product">Product</option><option value="food">Food</option><option value="travel">Travel</option></select>
+      <button class="primary" id="sgo">Search</button>
+    </form>
+    <div class="shopbar">
+      <label>Country <input id="cc" maxlength="2" placeholder="KE" size="3"></label>
+      <label>Show prices in <input id="cur" maxlength="3" placeholder="KES" size="4"></label>
+    </div>
+    <p id="sstatus" role="status"></p>
+    <div id="resultsBox" hidden>
+      <h2 class="sub">Results</h2>
+      <ol id="results"></ol>
+    </div>
+    <h2 class="sub">Saved</h2>
+    <div class="shopbar">
+      <select id="sf" aria-label="Kind"><option value="">All kinds</option><option value="product">Products</option><option value="food">Food</option><option value="travel">Travel</option></select>
+      <select id="scol" aria-label="Search"><option value="">All searches</option></select>
+      <select id="ssort" aria-label="Order"><option value="new">Newest saved first</option><option value="price">Lowest price first</option></select>
+      <button id="srefresh" class="quiet">Refresh all</button>
+    </div>
+    <ol id="shopList"></ol>
+    <p class="credit">Your country is found once from your IP address by ipwho.is; type another to override it. Exchange rates by <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer">ExchangeRate-API</a>. <span id="ratenote"></span></p>
+  </section>
+
+  <footer>
+    <button id="exportBtn" class="quiet">Export as JSON</button>
+    <p>Keys: / search, n add a link, i night sky, j and k move through the list. Pasting a link anywhere starts adding it.</p>
+  </footer>
+</div>
+
+<dialog id="dlg">
+  <form id="form" autocomplete="off">
+    <h2>Add a link</h2>
+    <label>Address<input id="u" placeholder="https://example.com" inputmode="url" required></label>
+    <label>Title <small>(leave empty to fetch it from the page)</small><input id="t"></label>
+    <label>Tags <small>(separate with commas)</small><input id="g"></label>
+    <p id="status" role="status"></p>
+    <div class="row">
+      <button type="button" id="cancel" class="quiet">Cancel</button>
+      <button type="submit" id="save" class="primary">Save link</button>
+    </div>
+    <details>
+      <summary>Save from any web page</summary>
+      <p>Drag this to your bookmarks bar: <a id="bm" href="#">Save to linkvault</a>. Click it on any page and this form opens filled in.</p>
+    </details>
+  </form>
+</dialog>
+
+<div id="night" aria-hidden="true">
+  <canvas id="sky"></canvas>
+  <div class="clockbox"><time id="clock"></time><p id="date"></p></div>
+  <a id="pick" class="pick" target="_blank" rel="noopener noreferrer"></a>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>
